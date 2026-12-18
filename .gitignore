@@ -1,0 +1,35 @@
+# BTHW.VI — runtime caches, logs and personal saves (never publish)
+/profile/
+profile/
+*.log
+*.log.*
+*.tmp
+*.part
+*.pdb
+*.dmp
+*.bak
+*.old
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
+
+# local build / editor artefacts
+/target/
+/.vs/
+/.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# environment / secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials*.json
+secrets*.json
+
+# keep release docs/assets/launchers; the hash manifest covers non-profile files
+!BTHW-SHA256.txt
