@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="56" viewBox="0 0 240 56" role="img" aria-label="Buy me a coffee">
+  <rect x="1" y="1" width="238" height="54" rx="27" fill="#1A7165"/>
+  <rect x="1" y="1" width="238" height="54" rx="27" fill="none" stroke="#134F47" stroke-width="2"/>
+  <!-- cup -->
+  <rect x="18" y="22" width="28" height="20" rx="4" fill="#F7F3EB"/>
+  <path d="M46 25 h6 a6 6 0 0 1 0 12 h-6" fill="none" stroke="#F7F3EB" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 15 q2 -4 0 -7 M31 15 q2 -4 0 -7 M38 15 q2 -4 0 -7" fill="none" stroke="#F7F3EB" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  <rect x="14" y="45" width="36" height="3" rx="1.5" fill="#B33844"/>
+  <!-- text -->
+  <text x="62" y="26" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="14" fill="#F7F3EB">Buy me a coffee</text>
+  <text x="62" y="43" font-family="Consolas, monospace" font-size="10.5" fill="#CBEDE6">buymeacoffee.com/kuldipsinht</text>
+</svg>
