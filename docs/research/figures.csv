@@ -1,0 +1,52 @@
+chart,source,label,first,second
+clock,clockfull2-series1,A / first,115.342,
+clock,clockfull2-series1,A / revisit,17.407,
+clock,clockfull2-series1,B / first,118.990,
+clock,clockfull2-series1,B / revisit,17.194,
+clock,clockfull2-series1,A / return,16.105,
+startup,full-q1,Quality + FG / first,274.319,
+startup,full-q2,Quality + FG / revisit,165.497,
+startup,full-p1,Performance / switch,204.767,
+memory,series40-085905-085703,Total Copies backing,777.94,337.94
+memory,series40-085905-085703,Retained slabs,568,128
+memory,series40-085905-085703,Committed,209.94,209.94
+memory,series40-085905-085703,Placed live,444.75,106.95
+memory,series40-085905-085703,Useful live,67.10,65.90
+scale,series40-085045,640 x 368,43.822,8.961
+scale,series40-084826,960 x 544,48.891,11.638
+scale,series40-085703,960 x 544 + ETW,43.818,10.600
+scale,series40-085255,1280 x 720,48.741,14.756
+scale,series40-085458,1920 x 1080,70.267,26.149
+weave,weave1,Direct,221.184,
+weave,weave1,Clone,222.272,
+weave,weave1,Tiled,198.256,
+weave,weave1,Packed,198.544,
+weave,weave1,Planar,198.960,
+weave,weave1,Single,210.432,
+weave,weave1,Vertical,227.568,
+weave,weave1,Quad,292.992,
+scope,moving1-native1,Lighting,7.864,17.775
+scope,moving1-native1,Post processing,4.540,5.995
+scope,moving1-native1,Trees,4.281,5.485
+scope,moving1-native1,Grass,1.823,3.289
+scope,moving1-native1,DLSS within post,2.141,2.426
+grove,grovewalk3,k0 mesh / 15 writers,-1.63,0.89
+grove,grovewalk3,k0 pixel / 14 writers,-5.07,1.64
+grove,grovewalk3,k2 mesh / 13 writers,3.95,1.67
+grove,grovewalk3,k2 pixel / 11 writers,1.13,0.58
+grove,grovewalk3,k5 mesh / 9 writers,8.79,1.19
+tails,baseaa1,Same build A1,43.84,59.61
+tails,baseaa2,Same build A2,38.52,50.02
+tails,tidewalk1,Tide walk 1,42.50,64.45
+tails,tidewalk2,Tide walk 2,38.70,58.10
+tails,moving1,Scope Performance,41.4069,62.6686
+tails,native1,Scope Native,59.7304,74.705
+tails,cedarA1,Cedar A1,41.7372,65.694
+tails,cedarB1,Cedar B1,40.9324,63.7247
+tails,cedarF1,Cedar F1,37.8429,58.9325
+cedar,cedarA1,Cedar A1,5781.97,2211.08
+cedar,cedarB1,Cedar B1,5503.40,2442.15
+cedar,cedarF1,Cedar F1,4396.70,2533.39
+pressures,cedarA1,Cedar A1,1800,
+pressures,cedarB1,Cedar B1,1744,
+pressures,cedarF1,Cedar F1,0,

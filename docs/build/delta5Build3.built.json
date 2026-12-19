@@ -1,0 +1,219 @@
+{
+ "ticket": {
+  "owner": "primary",
+  "kind": "hardware",
+  "task": "delta5Build3",
+  "pid": 19320,
+  "start_utc": "2026-12-18T15:54:52.6846170Z",
+  "R_GiB": 8,
+  "C_GiB": 0.75,
+  "ticket": "393e847ef317430fbe60eff3cea5ea0a"
+ },
+ "source": {
+  "apps/larp/src/main.rs": "5f9c2f8ce5dcd3fbc236c6d32953359c6e42bca50466d1304ecc3280d7fa5025",
+  "apps/larp/src/run.rs": "de2d42d9c50ffcf7bb3972ebb08c40bac23f8b51ff97d3ff3b853d93c3bce78c",
+  "crates/larp-gpu/src/dlssfg.rs": "17a09d71f0eeb40f23a456189d7f53e73ef1737e6ce9f81b19af01a4146e65c6",
+  "crates/larp-gpu/src/host.rs": "6de53285041962f3ae3ee5cf3b538c1f61774134bd6aa2f2f74d4cff278ec787",
+  "crates/larp-gpu/src/host/delta.rs": "1bad147e52e17137fc1d1bfe78cd4ec2038880d3c2c857572919bc2fda67fd80",
+  "crates/larp-gpu/src/host/delta/tests.rs": "4d9c121c3323ea300bcdbb3043357be903ac8a34253bd3aa0540443529cea3ba",
+  "crates/larp-gpu/src/overlay.rs": "33d051187cc5f15500f0da9d5888e1e479d01ab2de7be3f1f19b7ee2815a520a",
+  "crates/larp-gpu/src/overlay/perf.rs": "e7c5f09eb52c8d5e133f895c06cc237eeb85b6e589a07ba58bad862268b19e2d",
+  "crates/larp-hle/src/settings/menu.rs": "24a79e41ae0f42ca14c611d24580186b6cb6163214f764adc8583d043a74a251"
+ },
+ "base": "8f9f0437f590d9f07365eb060d74d7f591271d1c",
+ "prior": "ec781234cdc57ad43b8196f9aada0617c1f10aff2bf65ddf6617e1e6450957bb",
+ "proof": "f3a6966f336abb5da50cdccfd909e4d3deb819b9746dbe8873ac3d89dd0c2fab",
+ "scripts": {
+  "delta_build1.py": "bc902e2d1ad9d25de0bee8d76f84250e09023974cbf929c380cee997c8fc2793",
+  "delta_play1.ps1": "e329f0ad8e325b808f17728f68bd23bde7c635936ea6b60297553d8bce5f4003",
+  "six_launchers1.py": "c9861ac631888dc790433a989e80d1d6840b6ebf3a6f8e8bca56ed03eff9c9dc",
+  "delta_source1.py": "916b5132dbf1de7d8492172687bfa07884e776ae8cd409ffba72926bc42cb8ce",
+  "delta5-source1.json": "f3a6966f336abb5da50cdccfd909e4d3deb819b9746dbe8873ac3d89dd0c2fab",
+  "ACTIVE.json": "1f0f5c33e7bdb3541ca7626192a74b4cfae1b3934258f294eaa5876c6d5f1527"
+ },
+ "build": "BTHW.VI-1.0.44-delta5Build3-8f9f043",
+ "tests": {
+  "gpu": [
+   1196,
+   43,
+   0
+  ],
+  "control": [
+   1,
+   0,
+   1238
+  ],
+  "overlap": [
+   1,
+   0,
+   1238
+  ],
+  "full": [
+   1,
+   0,
+   1238
+  ],
+  "hle": [
+   465,
+   4,
+   0
+  ]
+ },
+ "logs": {
+  "rustc": {
+   "argv": [
+    "rustc",
+    "-Vv"
+   ],
+   "extra": {},
+   "sha": "c45e612575abeef05e99e88eb1e7aea52cddab9ad70d4f65ad20eaa65e92a9cf"
+  },
+  "cargo": {
+   "argv": [
+    "cargo",
+    "-V"
+   ],
+   "extra": {},
+   "sha": "9950bbb2d5c3417b1a068f0e81f6d3cac991a363193bdf2a22d447f5acf8b503"
+  },
+  "gpu-info": {
+   "argv": [
+    "C:/Windows/System32/nvidia-smi.exe",
+    "--query-gpu=name,driver_version",
+    "--format=csv,noheader"
+   ],
+   "extra": {},
+   "sha": "0470d05425785b165f60888fe9d3f04d9b4bca402424b88cbebea60632ad3f68"
+  },
+  "compile-gpu": {
+   "argv": [
+    "cargo",
+    "rustc",
+    "--locked",
+    "--offline",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "-p",
+    "larp-gpu",
+    "--lib",
+    "--profile",
+    "test",
+    "--message-format=json",
+    "--",
+    "-C",
+    "link-arg=/EXPORT:D3D12SDKVersion,DATA",
+    "-C",
+    "link-arg=/EXPORT:D3D12SDKPath,DATA"
+   ],
+   "extra": {},
+   "sha": "4d294392b3cd4c70d74f3d175234bfe58dccac07781321f3e7a218e9ab148ce6"
+  },
+  "gpu": {
+   "argv": [
+    "R:\\Vodka-C6\\runs\\delta5Build3\\checks.exe",
+    "--test-threads=1"
+   ],
+   "extra": {},
+   "sha": "7b0908e337bf5686745adc2a5a6b37c9b156b6d5c46d1114acec9e44e12d3360"
+  },
+  "control": {
+   "argv": [
+    "R:\\Vodka-C6\\runs\\delta5Build3\\checks.exe",
+    "--test-threads=1",
+    "--ignored",
+    "--exact",
+    "host::delta::tests::delta_two_queue_shader_readback",
+    "--nocapture"
+   ],
+   "extra": {
+    "LARP_CACHE_DIR": "R:\\Vodka-C6\\runs\\delta5Build3\\control\\cache",
+    "LARP_DATA_DIR": "R:\\Vodka-C6\\runs\\delta5Build3\\control\\data",
+    "LARP_C6_DELTA": "control",
+    "LARP_ASYNC_COMPUTE": "1",
+    "LARP_SUBRENDER_WORKERS": "5",
+    "LARP_D3D12_DEBUG": "1"
+   },
+   "sha": "afb26d66e7e53e6b952c2526a4a64a50bf1617cf68e59f490d2bfa75aae73366"
+  },
+  "overlap": {
+   "argv": [
+    "R:\\Vodka-C6\\runs\\delta5Build3\\checks.exe",
+    "--test-threads=1",
+    "--ignored",
+    "--exact",
+    "host::delta::tests::delta_two_queue_shader_readback",
+    "--nocapture"
+   ],
+   "extra": {
+    "LARP_CACHE_DIR": "R:\\Vodka-C6\\runs\\delta5Build3\\overlap\\cache",
+    "LARP_DATA_DIR": "R:\\Vodka-C6\\runs\\delta5Build3\\overlap\\data",
+    "LARP_C6_DELTA": "overlap",
+    "LARP_ASYNC_COMPUTE": "1",
+    "LARP_SUBRENDER_WORKERS": "5",
+    "LARP_D3D12_DEBUG": "1"
+   },
+   "sha": "36c85b5064fde79b9ce11b680408e52a07a9b570ac22ed4a124d19b24bf78c79"
+  },
+  "full": {
+   "argv": [
+    "R:\\Vodka-C6\\runs\\delta5Build3\\checks.exe",
+    "--test-threads=1",
+    "--ignored",
+    "--exact",
+    "host::delta::tests::delta_two_queue_shader_readback",
+    "--nocapture"
+   ],
+   "extra": {
+    "LARP_CACHE_DIR": "R:\\Vodka-C6\\runs\\delta5Build3\\full\\cache",
+    "LARP_DATA_DIR": "R:\\Vodka-C6\\runs\\delta5Build3\\full\\data",
+    "LARP_C6_DELTA": "full",
+    "LARP_ASYNC_COMPUTE": "1",
+    "LARP_SUBRENDER_WORKERS": "5",
+    "LARP_D3D12_DEBUG": "1"
+   },
+   "sha": "0fff019fcc75d1a3fbb37f3fe691ead1918a39512d0edb13238565a3c3069b04"
+  },
+  "hle": {
+   "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "-p",
+    "larp-hle",
+    "--lib",
+    "--",
+    "--test-threads=1"
+   ],
+   "extra": {},
+   "sha": "35bd8c689928cc8345b1519d79c4b41bda715f9e910c1c4572d4d3906cbfc173"
+  },
+  "release": {
+   "argv": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "--release",
+    "-p",
+    "larp"
+   ],
+   "extra": {
+    "RUSTFLAGS": "--remap-path-prefix=C:\\Users\\Lucifer=C:\\Build\\Sources --remap-path-prefix=R:\\Vodka-C6\\trees\\delta5=C:\\Build\\Vodka\\source --remap-path-prefix=R:\\Vodka-C6\\build\\delta5Build3=C:\\Build\\Vodka\\targets"
+   },
+   "sha": "5e51a9229e1109176b0b0f3060d1472f7a374911244489dfa01e4075971ff671"
+  }
+ },
+ "test_binary": "7fdae7474e9171115c03ffc047a67f1214a6ee405da7743576df96b6988d700d",
+ "exe": "de7068cf3795b45f606052c3479e202e04c02f79ec73a01d0a7981ac11fc3316",
+ "pdb": "d233b6c593f8d7b7d3f1e844b525e8299a58be33e9d71551af5c9a6ce7039052",
+ "free": {
+  "C": 26133413888,
+  "R": 93355278336,
+  "E": 15687499776
+ }
+}

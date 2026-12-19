@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 920 454" width="920" height="454">
+<title>Program costs in two moving captures</title><desc>Scope / phase averages. DLSS is part of post processing. Different camera paths.</desc>
+<rect width="100%" height="100%" rx="14" fill="#101e30"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f1f6fc">
+<text x="24" y="35" font-size="23" fill="#f1f6fc" text-anchor="start" font-weight="700">Program costs in two moving captures</text>
+<text x="893" y="33" font-size="12" fill="#a5bcd4" text-anchor="end" font-weight="600">BTHW.VI   /   RESEARCH</text>
+<rect x="24" y="55" width="13" height="13" rx="2" fill="#56c9ef"/>
+<text x="46" y="67" font-size="15" fill="#56c9ef" text-anchor="start" font-weight="600">Performance (ms)</text>
+<rect x="335" y="55" width="13" height="13" rx="2" fill="#ffbc69"/>
+<text x="357" y="67" font-size="15" fill="#ffbc69" text-anchor="start" font-weight="600">Native (ms)</text>
+<path d="M228 103V381" stroke="#9fb7d0"/>
+<text x="228" y="95" font-size="13" fill="#bdd0e5" text-anchor="middle" font-weight="400">0</text>
+<path d="M363 103V381" stroke="#324860"/>
+<text x="363" y="95" font-size="13" fill="#bdd0e5" text-anchor="middle" font-weight="400">5</text>
+<path d="M498 103V381" stroke="#324860"/>
+<text x="498" y="95" font-size="13" fill="#bdd0e5" text-anchor="middle" font-weight="400">10</text>
+<path d="M633 103V381" stroke="#324860"/>
+<text x="633" y="95" font-size="13" fill="#bdd0e5" text-anchor="middle" font-weight="400">15</text>
+<path d="M768 103V381" stroke="#324860"/>
+<text x="768" y="95" font-size="13" fill="#bdd0e5" text-anchor="middle" font-weight="400">20</text>
+<text x="24" y="138.5" font-size="15" fill="#f1f6fc" text-anchor="start" font-weight="400">Lighting</text>
+<rect x="228" y="115.5" width="212.328" height="14" rx="3" fill="#56c9ef"/>
+<text x="890" y="127.5" font-size="15" fill="#56c9ef" text-anchor="end" font-weight="600">7.864</text>
+<rect x="228" y="137.5" width="479.925" height="14" rx="3" fill="#ffbc69"/>
+<text x="890" y="149.5" font-size="15" fill="#ffbc69" text-anchor="end" font-weight="600">17.775</text>
+<text x="24" y="193.5" font-size="15" fill="#f1f6fc" text-anchor="start" font-weight="400">Post processing</text>
+<rect x="228" y="170.5" width="122.58" height="14" rx="3" fill="#56c9ef"/>
+<text x="890" y="182.5" font-size="15" fill="#56c9ef" text-anchor="end" font-weight="600">4.540</text>
+<rect x="228" y="192.5" width="161.865" height="14" rx="3" fill="#ffbc69"/>
+<text x="890" y="204.5" font-size="15" fill="#ffbc69" text-anchor="end" font-weight="600">5.995</text>
+<text x="24" y="248.5" font-size="15" fill="#f1f6fc" text-anchor="start" font-weight="400">Trees</text>
+<rect x="228" y="225.5" width="115.587" height="14" rx="3" fill="#56c9ef"/>
+<text x="890" y="237.5" font-size="15" fill="#56c9ef" text-anchor="end" font-weight="600">4.281</text>
+<rect x="228" y="247.5" width="148.095" height="14" rx="3" fill="#ffbc69"/>
+<text x="890" y="259.5" font-size="15" fill="#ffbc69" text-anchor="end" font-weight="600">5.485</text>
+<text x="24" y="303.5" font-size="15" fill="#f1f6fc" text-anchor="start" font-weight="400">Grass</text>
+<rect x="228" y="280.5" width="49.221" height="14" rx="3" fill="#56c9ef"/>
+<text x="890" y="292.5" font-size="15" fill="#56c9ef" text-anchor="end" font-weight="600">1.823</text>
+<rect x="228" y="302.5" width="88.803" height="14" rx="3" fill="#ffbc69"/>
+<text x="890" y="314.5" font-size="15" fill="#ffbc69" text-anchor="end" font-weight="600">3.289</text>
+<text x="24" y="358.5" font-size="15" fill="#f1f6fc" text-anchor="start" font-weight="400">DLSS within post</text>
+<rect x="228" y="335.5" width="57.807" height="14" rx="3" fill="#56c9ef"/>
+<text x="890" y="347.5" font-size="15" fill="#56c9ef" text-anchor="end" font-weight="600">2.141</text>
+<rect x="228" y="357.5" width="65.502" height="14" rx="3" fill="#ffbc69"/>
+<text x="890" y="369.5" font-size="15" fill="#ffbc69" text-anchor="end" font-weight="600">2.426</text>
+<path d="M24 393H896" stroke="#324860"/>
+<text x="24" y="424" font-size="15" fill="#bdd0e5" text-anchor="start" font-weight="400">Scope / phase averages. DLSS is part of post processing. Different camera paths.</text>
+</g></svg>

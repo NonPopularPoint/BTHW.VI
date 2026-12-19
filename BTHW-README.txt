@@ -1,41 +1,36 @@
-BTHW.VI v1.0.44 - Build The Hard Way  (https://buildthehardway.org/)
-===================================================================
-NOTICE: Development is temporarily paused due to limited resources. If this build is
-genuinely useful to you and you want the work to continue, consider buying a small
-coffee - small help from you becomes a big help for the project:
-  https://buymeacoffee.com/kuldipsinht  (optional, only if you find it worth it)
-===================================================================
-Self-contained one-folder public preview built on the open-source VODKA 0.7.7 runtime.
+BTHW.VI 1.0.44 Optimized Preview | Build The Hard Way
+https://buildthehardway.org/
+Project: https://github.com/NonPopularPoint/BTHW.VI
 
-Double-click one of:
-  run-performance.cmd   DLSS, 0.50 scale (960x544 at 1080p), lighter streaming/texture settings, cap 60   [recommended]
-  run-quality.cmd       DLSS, 0.67 scale (1280x720 at 1080p), full textures
-  run-native.cmd        DLSS 1:1 DLAA at 1080p (falls back to Quality if render pools are unavailable)
-  run-custom.cmd        asks: upscaler (1 DLSS/2 FSR/3 XeSS/4 Native DLAA), render scale, frame generation 2x Y/N (FSR)
-  set-game.cmd          one-time: enter the path of your game_scarlett_master.exe (game files are NOT included)
-  bthw-launch.cmd       core launcher used by all of the above (mode, fg, upscaler, scale)
+FIRST START - use run-performance.cmd
+1. Keep this folder together on a writable Windows drive. You need your own
+   installed game. The CMD launchers use Windows PowerShell 5.1.
+2. Open set-game.cmd, paste the full path to game_scarlett_master.exe or its
+   folder, and press Enter. Keep MicrosoftGame.config beside the game.
+3. With other sessions closed, run run-performance.cmd. Leave the console
+   open. Wait for pipeline compilation, including after pressing Start.
+4. If the first visit stutters, let compilation finish. Save, close normally,
+   wait for the process to exit, then restart once with the same CMD. Leave
+   profile\cache in place. New areas and memory pressure can still hitch.
+5. F9 shows BASE FPS, Presented and memory. F10 opens settings. Back up
+   profile\data with the runtime closed. A close timeout has been observed;
+   allow saving to finish before exiting.
 
-All use the same vodka.exe, 1920x1080 output, Series S console model, stream budget 2400 MB,
-RCAS sharpening 0.30, cap 60, VSync off, frame generation off by default.
-Game files are NOT included. BTHW.VI tries, in order: BTHW_GAME_EXE env, VODKA_GAME_EXE, profile\game-exe.txt (written by set-game.cmd),
-  game\game_scarlett_master.exe (or game\game\...) inside this folder, then E:/C:/D:/F:/G:/Games/Grand Theft Auto VI/game/.
-If not found, run set-game.cmd once and point it at your game_scarlett_master.exe.
+Performance (960x544), Quality (1280x720) and Native (1920x1080 DLAA request)
+use the same 1080p test profile apart from scale. Native can fall back to
+Quality. Textures: one level down. Draw/crowds/traffic: 60/65/50 percent.
+Motion blur and frame generation are off. A 60 FPS cap is not a guarantee.
+run-custom.cmd offers texture detail, scale, effects and advanced controls.
+If trails appear, check with frame generation off. A new mask can briefly
+use an unmasked draw. BTHW_STRICT_QUADS=1 waits instead and can hitch.
+prepare-shaders.cmd is optional. Its offline scan cannot prepare all linked
+game states. Keep profile\logs for diagnosis. Session settings backups are
+in profile\settings-backups. Personal data and caches stay private.
 
-Everything lives in this single folder:
-  profile\data     saves, settings.ini and local storage (this local preview includes merged manual saves; delete profile\ before sharing)
-  profile\cache    shader/pipeline caches (created on first launch)
-  profile\logs     per-session logs
-  shader-replace\  replacement shaders shipped with the runtime (183 active files)
-  D3D12\, dlss\, fsr\, xess\, streamline\, SDL3.dll   publisher runtime files, all verified
-  scripts\get-runtimes.ps1   re-downloads and SHA-256/Authenticode-verifies the publisher runtime files
-  bindings.ini     keyboard/mouse bindings (mouse and keyboard support enabled by default)
-  docs\            engineering knowledge base: history, architecture, benchmarks, experiments, research, decisions
-  BTHW-SHA256.txt  SHA-256 of every file in this folder (excluding itself)
+Open README.md for navigation or docs\research\README.md for experiments,
+graphs, results and test methods. docs\optimized-build.md identifies the
+Tide 076 + Delta5 runtime. Delta defaults to control. Matched tests pending.
+Based on VODKA by skuza-oss and contributors. GPL-3.0-or-later; see LICENSE.
 
-F9 in game: performance overlay (BASE FPS is the title's real rate; Presented is the displayed rate when FG is on).
-F10: in-game settings. Alt+Enter toggles fullscreen.
-Saves are under profile\data - back up before deleting anything.
-The title logs a suspension timeout after close in every build so far; let the game finish saving normally.
-No installer, no background launcher and no account needed. GPL-3.0-or-later; upstream VODKA 0.7.7 credit in LICENSE and docs\upstream.
-MFG-Unlocker is not included. Supports DLSS, FSR, XeSS, Streamline, D3D12 and SDL3 runtimes.
-Notice: development is being pushed forward temporarily with limited resources. Support is optional: https://buymeacoffee.com/kuldipsinht
+Development is temporarily paused because of a lack of resources.
+Optional support: https://buymeacoffee.com/kuldipsinht

@@ -1,50 +1,49 @@
-# Research Knowledge Base
+# BTHW.VI research notebook · Cycles 1–6
 
-Raw research records: `R:\Vodka-C6-Research\CYCLE6-RESEARCH.md` (693 lines + addendum), `R:\Vodka-C6-Research\{patches,candidates,evidence,scripts}`; C5 research files under `E:\Vodka\cycle5\refs` (15 literature/implementation sources: TinyLFU/Caffeine, GreedyDual-Size, Linux page generations, LLVM, NIR, Cycles, wavefront rendering, build systems, deferred lighting, locality, DirectStorage, RTX docs, etc.) and `E:\Vodka\research-sdk\` (D3D12MemoryAllocator, DirectX-Graphics-Samples, DLSS, FidelityFX-SDK, flip, NRD, NVAPI, Streamline). Team hypotheses below are labelled as hypotheses unless backed by a cited measurement.
+[Player guide](../../README.md) · [Build record](../optimized-build.md) · [Results](results.md) · [Figure data](figures.csv)
 
-## 1. RTX 3050 Laptop 6 GB (Ampere GA107, `10de:25ac`) — established facts
-- Ampere compute capability 8.6, Wave32 min/max 32, 20 SMs, 65,536 regs/SM, 1.5 MiB L2, 96-bit bus; 6,144 MiB physical, ~6,001 MiB adapter reported, DXGI budget ~5,233 MiB / target ~5,069 MiB (not fixed). PCIe max Gen4 x16, observed load Gen4 x8 (link width fluctuates). Driver 621.47 (Windows 32.0.16.2147; `62147` → 621.47 mapping).
-- Native DLSS Frame Generation (Streamline `sl.dlss_g`) **rejected on this card**; FSR 2× runtime-reported available; XeSS available; MFG-Unlocker 1.7.3 is third-party and unverified (excluded from BTHW.VI).
-- Observed: GPU-bound at ~98–99% util, 1,892–1,912 MHz, 62–66 W, 75–77 °C under load; two nominal same-config controls differ by 5 ms GPU-active / 10 ms queue → workload/sample noise; no proven SM occupancy/spill/cache-counter conclusion (no Nsight gameplay trace obtained; PIX data historical only).
-- Tuned shadow states discovered in the game's own drawn history: 11 base keys in four families, `graphics_no_depth` (no colour targets, D16 depth, back-face culling, bias 0, slope biases 1.8125, 2.084375, 2.265625; later saw them in normal history). Never merge slope biases (changes depth results).
+**What would it take to render a stable 30 frames per second on a 6 GB laptop GPU, without losing objects or changing the scene to make the numbers look better?** That question drove the experiments below. At 30 FPS each frame has 33.33 ms. In one 120-second diagnostic walk at 960×544, the median interval was 41.41 ms and the 99th percentile was 62.67 ms. The challenge was both sustained performance and exceptionally slow frames.
 
-## 2. Rendering cost picture (C4–C6 diagnostics; instrumented, not scores)
-- Lighting is the largest single phase (≈10.6–11.6 ms/frame at 960×544 K; +~9.5 ms per input megapixel unweighted fit); phase 67 (vehicle/character mesh work) 6.7–8.85 ms and varies with content; grass/trees ~2–4 ms; water scene ~2.1; post ~4.5–5.3 incl. DLSS ~2.1–2.4; HUD 0.48. Native DLAA raises everything ~1.5×.
-- Trees/foliage leaders (mesh+pixel pairs): `adc5/64ea` 1.365 (moving) 1.816 (native), `89a6/6539` 1.032/0.862, `a6a6/43fc` 0.944/1.275, `df4b/d9fc` 0.878/2.009; compute `34fb` 0.972 native; `da22/d4f7` 0.939; water `5772` 0.559; `a53a` 0.437–0.528.
-- Copy-back 0.36–0.39 ms, depth twins 0.30–0.32, composite 0.97–0.98, RCAS 0.22–0.23, tiled-shadow pair ~1.48–1.51, final-gather pair 0.78–0.83, trace-bearing replacements 0.55/0.48, acceleration-structure 0.66 ms/frame (one window).
-- Queue gaps: unsent ~7.0 ms (moving) / 3.35 (native) of which before `Host::submit` ~4.69 ms; sendprep splits 2.0–4.1 ms early lead — not savings; readback vetoes frequent (817/84/276/0/188/88 events).
-- Native DLAA also increases allocation/reconstruction footprint; it is not a free quality mode.
+We also had a separate problem: the game could appear to run smoothly while work was missing. Once we started counting omitted draws, a fast start or high frame counter was no longer a sufficient success criterion.
 
-## 3. Shader translation / compiler research (all unapproved unless stated)
-- **C6R-01**: reciprocal fast-math/FMax denominator elimination → rejected: 44/44 staged additions lacked loader-required promoted binding declarations; quotient GPU check (134,217,728 finite-normal pairs) identical between arms but 13.21% one ULP from exact nearest in both.
-- **C6R-03**: exact-address guarded widening of shared-view-clamped scalar loads → 37/128 top hot shaders changed, +309 wide loads across 33 windows/64 blocks, ABI/DXV 64/64, 300 tests passed/7 ignored (feature-gated); unapproved.
-- **C6R-05**: NVIDIA-gated exact reciprocal rounding at final residual only → 27/128 shaders, all 2^32 bit patterns checked (≤1 ULP raw errors corrected vs integer nearest-even); live replay (Harbor `a53a`) equal outputs 96/96 but +21.95 µs (+5.81%) slower, 45/48 → rejected for the target.
-- **C6R-06**: i64 truncation sinking → 9/128 shaders, all live i64 eliminated, ABI/DXV 9/9; unapproved.
-- **C6R-07**: lane CSE broad version unsafe under divergence; corrected same-block version changed 0/128 → dropped.
-- Union of corrected testable C6R-03 v2 + 05 + 06 v2 = 64/128 shaders (DXV/ABI 64/64; not 77 — old 77 included C6R-07).
-- Dead ends preserved: sparse/raw widening (upstream PR #142 broke auto-exposure; prefix-only kept), discard hoisting (unsafe across convergent ops), loop-invariant raw-load hoisting (only 34 header loads across 9 shaders, register pressure risk), same-block duplicate pure calls (none in 8 dumped hot IRs).
-- Verified shadow/foliage candidate pairs from C5–C6 (offline validated but not adopted): indexed material selection `b829e5e9…` 80.78→62.63 µs; mesh direct-export `f92539bc…` 369.97→261.22 µs and `a81bc792…` 78.85→67.01 µs (Sprint); Stride 8 keys GPU-active −0.42 ms not delivered; Glide 8 blobs no causal gain; Relay carry rejected; Weave tiled RCAS −16.4 µs (existing opt-in `LARP_SHARPEN_RCAS_TILE`, still off by default).
-- Replacement validation: any changed shader body in a published `shader-replace` file needs matching `.views/.interface/.cbvs/.srvs/.tsrvs/.tuavs`; loader `shader_replace.rs::missing_promotion` refuses raw body swaps. `nvidia-od/191ecaed66eea3b1.compute.dxil` is a separate -Od Blackwell variant.
+## Read by question
 
-## 4. Memory/VRAM and storage research
-- Copy slabs in v0.7.7: 4 MiB producer-segregated slots with GPU zero-fill on reuse, fence-retired, dynamic Bind spare caps (32 MiB on tight cards). Earlier 64 KiB rounding wasted per-resource alignment (Route77 vs Grove2: copy pool 670 vs 337 MiB, tight 8 KiB paths in Grove2). C4 tight placement −440 MiB pool (single pair).
-- Geometry tiles: isolated 16 MiB tile heaps, 32 MiB small-card heaps, 0.5 s over-budget unmapped sparse tiles, elastic pager shrink (v0.7.7).
-- BLAS compaction on NVIDIA default (v0.7.7), 64/256 candidates normally/above target, transient double backing; RT slabs 4 MiB; not free: must keep old/new alive through landing.
-- Tiled alias heap at 960×544: 486 MiB heap vs 271 MiB unique title pages → 215 MiB not free (alignment, partial overlaps, formats, retained alias contents).
-- DStorage store (v0.7.7): format-1 plain-file ZLIB records ≥16 KiB, 8 GiB cap (`LARP_DSTORAGE_ZLIB_CAP_MB`), BCPack 256 GiB cap (`LARP_DSTORAGE_CACHE_GB`), free floor 4 GiB (`LARP_KEEP_MIN_FREE_MB`). Route77 screen2 DirectStorage added 5.55 GiB; warm .7 cache 9.6 GiB.
-- Paging/trace: no NumBytesToTrim requests seen; reading card usage above budget does not prove paging.
-- Mip-copy layer 0.238 ms/frame → not an FPS lever; Ember retention no extra hits.
+| Chapter | What it explains | Evidence you can inspect here |
+|---|---|---|
+| [1 · Test bench and methods](methods.md) | How builds, isolated profiles, scripted movement, timing and readback worked; how a comparison fails | Test flow, hardware, metric definitions, counterbalancing, controls and a repeatable run sheet |
+| [2 · Compilation and stutter](pipelines.md) | Why the first start can be slow, why the second can still hitch, and how we recovered missing geometry | Five-process path experiment, three startup checkpoints, log extracts and a diagnostic decision table |
+| [3 · Cycles 1–4](cycles-1-4.md) | How we found the broken baseline; where CPU, memory, descriptors, lighting and resolution mattered | Warm-up counts, paired shader probes, allocation breakdown, seven render configurations |
+| [4 · Cycle 5](cycle-5.md) | How Tide was integrated; why wins in a single command often disappeared on a walk | A/A failure, Sprint/Stride/Glide, texture restore, eight sharpening variants and rejected transforms |
+| [5 · Cycle 6 systems](cycle-6.md) | What occupied a frame, why an earlier queue signal lost, how copy lifetime blocked a promising change | Scope, Soundings, Seam/Reef, stock comparison, Berth, Cedar, Delta, shutdown audit |
+| [6 · Compiler and replay lab](compiler.md) | How we distinguished a valid shader from an equivalent, useful one | C6R-01 through 07, guarded shadows, live output comparisons and predecessor-sensitive timing |
+| [7 · Results atlas](results.md) | What the actual gameplay and diagnostic rows said, including flagged runs | Throughput, median, p95, p99, worst interval, slowest 1%, active time and workload |
 
-## 5. Queue/scheduling research
-- True compute queue via `LARP_ASYNC_COMPUTE=1` default; five vs six recording threads: 6 workers disables the title's own async-compute switch (title `subrender.rs` writes 0 to `g_rdev_async_compute_enabled_q` when >5); `LARP_SUBRENDER_WORKERS=5` leaves switch intact; Delta5 explores a separate upload fence and covered-wait shortcuts but unvalidated.
-- v0.7.7 adaptive sendprep splitting (LIVE, weight 512 ≤16 effective frame threads, parts 2 ≤12 else 3), single-flush `CopyBatch`/`CardClock`, ordered mixed barrier coalescing.
-- Queue gaps not savings; thread waits overlap; never subtract a queue-window mean from PM median.
+## Findings that changed the build
 
-## 6. Reconstruction / frame generation research
-- Series S Auto → Quality (1280×720 at 1080p); Performance 960×544; Native DLAA 1.0 only with DLSS and supported outputs (≤1440p) or Series X; otherwise fallback to Quality.
-- FSR 2× FG: one generated frame per title frame, heavy VRAM; base and presented rates separate; native DLSS-G unavailable on RTX 30 (Streamline), MFG-Unlocker third-party.
-- GLIDE/Route77 tests confirm `LARP_DLSS_PRESET=K` is the default tested preset; M cost was 4.16 vs K 2.13 ms in one diagnostic but no image equivalence.
-- `LARP_DLSS_KEEP_SR` default releases DLSS SR after 3 s of clean RR under 10 GiB DXGI budget / <1 GiB free to avoid VRAM spill.
+| Finding | Evidence | Decision |
+|---|---|---|
+| A launcher can silently invalidate an entire test. | Missing DLSS directory, failed initialization and 3,828 shader misses in an early path. | Explicit runtime/data/cache paths. Recover the recorded **effective** options, including environment overrides. |
+| A compatible file on disk is different from a ready pipeline in memory. | One startup skipped 79,403 descriptions via its manifest. Later the same session logged waits for both warmed and new states. | Reuse the cache, replay the full list, keep compute and selected graphics states resident under memory limits. |
+| Memory placement produced a large, specific saving. | Copies backing fell **777.94 → 337.94 MiB** in two diagnostics, with similar useful bytes. | Retain supported tight placement. The faster GPU-active row actually used the legacy allocator. |
+| Tiny isolated wins are real but have limited reach. | Tiled RCAS saved **22.928 µs** comparing means. Even the entire direct filter cost only 0.221 ms in that test. | Keep the tiled path opt-in pending end-to-end validation. |
+| Correct output can still run slower. | Harbor compared 3.785 GB without a mismatch. The alternate took **5.81% longer** on the target dispatch. | Reject that substitution for this workload. |
+| Camera and work verification dominate the FPS conclusion. | Two runs of one binary yielded **23.194 vs 26.515** presents/s. Cedar F1 drew about 24% less than A1. | Require repeatability before ranking builds. The high observations are leads, not performance claims. |
 
-## 7. External references on disk
-`E:\Vodka\cycle5\refs\*.txt` (spec, barriers, waves, mesh-shaders, meshopt, async-compute-and-overlap, descriptors, intrinsics, shaders, synchronization, index.json), `E:\Vodka\research-sdk\*` (NVAPI headers, Streamline, DLSS, FidelityFX, NRD, D3D12MA, DirectX samples, flip, libxess etc.), `R:\Vodka-C6-Research\keys_*.txt|tsv`, `R:\Vodka-C6\runs\stock77Assets1\published` (183 assets), upstream READMEs/CHANGELOGs at `E:\Vodka\vodka-0.7.5`, `0.7.6` and `R:\vodka-0.7.7`/`R:\Vodka-C6\trees\stock77`.
+![Historical median and 99th percentile frame intervals with a 33.33 ms reference](tails.svg)
+
+The bar pairs describe individual runs, not a progression from old to new. Even the lowest median here exceeds the 30 FPS frame budget. A short hitch can be much longer than the 99th percentile. [Full rows and exclusions](results.md).
+
+## Reading the evidence
+
+- **Implemented** identifies a source path or launch choice. **Observed** means a run reached it. Neither means it improved throughput.
+- **Exact on tested inputs** means an output comparison passed for the recorded cases. An inactive dispatch that wrote nothing does not count as proof of an active one.
+- **Diagnostic** measurements may include tracing, duplicated draws or extra synchronization. **Unmatched** means the camera, workload, cache or other controls differed. Treat both as descriptions.
+- **Rejected** means a measured failure, safety problem or lack of eligible work stopped that attempt. **Deferred** means a potentially useful idea still needs evidence. The [current build table](../optimized-build.md) takes precedence over historical trial settings.
+
+The records cover 14–19 December 2026. Run names identify the team's original reports, log checkpoints, or audit tables; `full-q1`, `full-q2` and `full-p1` are short labels defined in the pipeline chapter. Raw player data, game assets and machine-specific cache files are outside this guide. Some historical scratch caches are no longer available. The published aggregates reproduce the **charts**; they cannot reconstruct missing per-frame captures.
+
+### Inspect or recreate the charts
+
+The ten SVG charts are static and work offline. [figures.csv](figures.csv) contains the plotted values and source labels. `first` and `second` follow each chart's legends in order; blank is unused, not zero. [plot.py](plot.py) defines units, axes and titles. Run `python -B plot.py` from a copy of this directory with Python 3.9+ to check the existing charts or generate missing ones. No graphics libraries, game or GPU required.
+
+[Next: how the experiments were run →](methods.md)

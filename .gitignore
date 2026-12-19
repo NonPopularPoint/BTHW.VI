@@ -31,5 +31,4 @@ __pycache__/
 credentials*.json
 secrets*.json
 
-# keep release docs/assets/launchers; the hash manifest covers non-profile files
 !BTHW-SHA256.txt
